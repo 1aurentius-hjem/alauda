@@ -1,0 +1,100 @@
+Microsoft Windows [Version 10.0.26200.8037]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Windows\System32>cloudflared service install
+2026-04-04T06:39:26Z INF Installing cloudflared Windows service
+2026-04-04T06:39:26Z INF cloudflared agent service is installed windowsServiceName=Cloudflared
+2026-04-04T06:39:26Z INF Agent service for cloudflared installed successfully windowsServiceName=Cloudflared
+
+C:\Windows\System32>net start Cloudflared
+The requested service has already been started.
+
+More help is available by typing NET HELPMSG 2182.
+
+
+C:\Windows\System32>sc query Cloudflared
+
+SERVICE_NAME: Cloudflared
+        TYPE               : 10  WIN32_OWN_PROCESS
+        STATE              : 4  RUNNING
+                                (STOPPABLE, NOT_PAUSABLE, ACCEPTS_SHUTDOWN)
+        WIN32_EXIT_CODE    : 0  (0x0)
+        SERVICE_EXIT_CODE  : 0  (0x0)
+        CHECKPOINT         : 0x0
+        WAIT_HINT          : 0x0
+
+C:\Windows\System32>cloudflared tunnel route dns alauda alauda.dk
+2026-04-04T07:07:28Z INF alauda.dk is already configured to route to your tunnel tunnelID=fbc032d9-2948-4222-9a77-ad55de7ca0c6
+
+C:\Windows\System32>cloudflared tunnel route dns alauda www.alauda.dk
+2026-04-04T07:07:56Z INF www.alauda.dk is already configured to route to your tunnel tunnelID=fbc032d9-2948-4222-9a77-ad55de7ca0c6
+
+C:\Windows\System32>cloudflared tunnel run --url http://localhost:80 alauda
+2026-04-04T07:08:18Z INF Starting tunnel tunnelID=fbc032d9-2948-4222-9a77-ad55de7ca0c6
+2026-04-04T07:08:18Z INF Cannot determine default configuration path. No file [config.yml config.yaml] in [~/.cloudflared ~/.cloudflare-warp ~/cloudflare-warp]
+2026-04-04T07:08:18Z INF Version 2025.8.1 (Checksum b5d598b00cc3a28cabc5812d9f762819334614bae452db4e7f23eefe7b081556)
+2026-04-04T07:08:18Z INF GOOS: windows, GOVersion: go1.24.2, GoArch: amd64
+2026-04-04T07:08:18Z INF Settings: map[url:http://localhost:80]
+2026-04-04T07:08:18Z INF cloudflared will not automatically update on Windows systems.
+2026-04-04T07:08:18Z INF Generated Connector ID: aa444cdf-c862-405b-a791-492711bc2cbd
+2026-04-04T07:08:18Z INF Initial protocol quic
+2026-04-04T07:08:18Z INF ICMP proxy will use 192.168.1.132 as source for IPv4
+2026-04-04T07:08:18Z INF ICMP proxy will use 2a13:e744:e924:1000::735 in zone Ethernet as source for IPv6
+2026-04-04T07:08:18Z INF cloudflared does not support loading the system root certificate pool on Windows. Please use --origin-ca-pool <PATH> to specify the path to the certificate pool
+2026-04-04T07:08:18Z INF ICMP proxy will use 192.168.1.132 as source for IPv4
+2026-04-04T07:08:18Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.13
+2026-04-04T07:08:18Z INF ICMP proxy will use 2a13:e744:e924:1000::735 in zone Ethernet as source for IPv6
+2026-04-04T07:08:18Z INF Starting metrics server on 127.0.0.1:20241/metrics
+2026-04-04T07:08:19Z INF Registered tunnel connection connIndex=0 connection=12011288-ec0c-4ac9-a3ea-111f814c71fa event=0 ip=198.41.200.13 location=cph03 protocol=quic
+2026-04-04T07:08:19Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=1 event=0 ip=198.41.192.47
+2026-04-04T07:08:19Z INF Registered tunnel connection connIndex=1 connection=241a5876-6cb6-41a2-9aaf-9389d03fc30c event=0 ip=198.41.192.47 location=ham01 protocol=quic
+2026-04-04T07:08:20Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=2 event=0 ip=198.41.192.37
+2026-04-04T07:08:20Z INF Registered tunnel connection connIndex=2 connection=3f5d2377-3121-482e-9160-a81de961d2b1 event=0 ip=198.41.192.37 location=ham01 protocol=quic
+2026-04-04T07:08:21Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=3 event=0 ip=198.41.200.23
+2026-04-04T07:08:21Z INF Registered tunnel connection connIndex=3 connection=397a6890-5029-4ebf-b7ff-32f4cedda762 event=0 ip=198.41.200.23 location=cph01 protocol=quic
+2026-04-05T07:08:18Z WRN Your version 2025.8.1 is outdated. We recommend upgrading it to 2026.3.0
+2026-04-06T07:08:20Z WRN Your version 2025.8.1 is outdated. We recommend upgrading it to 2026.3.0
+2026-04-06T13:41:21Z ERR failed to run the datagram handler error="Application error 0x0 (remote)" connIndex=3 event=0 ip=198.41.200.23
+2026-04-06T13:41:21Z ERR failed to accept incoming stream requests error="failed to accept QUIC stream: Application error 0x0 (remote)" connIndex=3 event=0 ip=198.41.200.23
+2026-04-06T13:41:21Z WRN failed to serve tunnel connection error="datagram manager encountered a failure while serving" connIndex=3 event=0 ip=198.41.200.23
+2026-04-06T13:41:21Z WRN Serve tunnel error error="datagram manager encountered a failure while serving" connIndex=3 event=0 ip=198.41.200.23
+2026-04-06T13:41:21Z INF Retrying connection in up to 1s connIndex=3 event=0 ip=198.41.200.23
+2026-04-06T13:41:21Z WRN Connection terminated error="datagram manager encountered a failure while serving" connIndex=3
+2026-04-06T13:41:23Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=3 event=0 ip=198.41.200.23
+2026-04-06T13:41:28Z WRN Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=3 event=0 ip=198.41.200.23
+2026-04-06T13:41:28Z INF Retrying connection in up to 4s connIndex=3 event=0 ip=198.41.200.23
+2026-04-06T13:41:32Z WRN Connection terminated error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=3
+2026-04-06T13:41:42Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=3 event=0 ip=198.41.200.33
+2026-04-06T13:41:42Z INF Registered tunnel connection connIndex=3 connection=3fc05b49-eb95-455d-96e6-50894fb020c2 event=0 ip=198.41.200.33 location=cph03 protocol=quic
+2026-04-06T16:23:03Z ERR failed to accept incoming stream requests error="failed to accept QUIC stream: Application error 0x0 (remote)" connIndex=3 event=0 ip=198.41.200.33
+2026-04-06T16:23:03Z ERR failed to run the datagram handler error="Application error 0x0 (remote)" connIndex=3 event=0 ip=198.41.200.33
+2026-04-06T16:23:03Z WRN failed to serve tunnel connection error="accept stream listener encountered a failure while serving" connIndex=3 event=0 ip=198.41.200.33
+2026-04-06T16:23:03Z WRN Serve tunnel error error="accept stream listener encountered a failure while serving" connIndex=3 event=0 ip=198.41.200.33
+2026-04-06T16:23:03Z INF Retrying connection in up to 1s connIndex=3 event=0 ip=198.41.200.33
+2026-04-06T16:23:04Z WRN Connection terminated error="accept stream listener encountered a failure while serving" connIndex=3
+2026-04-06T16:23:04Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=3 event=0 ip=198.41.200.33
+2026-04-06T16:23:08Z INF Registered tunnel connection connIndex=3 connection=88b8aed9-d149-495f-9a72-a8b227da7634 event=0 ip=198.41.200.33 location=cph03 protocol=quic
+2026-04-06T16:36:42Z ERR failed to run the datagram handler error="Application error 0x0 (remote)" connIndex=0 event=0 ip=198.41.200.13
+2026-04-06T16:36:42Z ERR failed to accept incoming stream requests error="failed to accept QUIC stream: Application error 0x0 (remote)" connIndex=0 event=0 ip=198.41.200.13
+2026-04-06T16:36:42Z WRN failed to serve tunnel connection error="datagram manager encountered a failure while serving" connIndex=0 event=0 ip=198.41.200.13
+2026-04-06T16:36:42Z WRN Serve tunnel error error="datagram manager encountered a failure while serving" connIndex=0 event=0 ip=198.41.200.13
+2026-04-06T16:36:42Z INF Retrying connection in up to 1s connIndex=0 event=0 ip=198.41.200.13
+2026-04-06T16:36:43Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.13
+2026-04-06T16:36:44Z INF Registered tunnel connection connIndex=0 connection=067654f5-4fbf-4fc5-8e26-4af7adbd474b event=0 ip=198.41.200.13 location=cph03 protocol=quic
+2026-04-06T20:39:14Z ERR failed to accept incoming stream requests error="failed to accept QUIC stream: Application error 0x0 (remote)" connIndex=1 event=0 ip=198.41.192.47
+2026-04-06T20:39:14Z ERR failed to run the datagram handler error="Application error 0x0 (remote)" connIndex=1 event=0 ip=198.41.192.47
+2026-04-06T20:39:14Z WRN failed to serve tunnel connection error="accept stream listener encountered a failure while serving" connIndex=1 event=0 ip=198.41.192.47
+2026-04-06T20:39:14Z WRN Serve tunnel error error="accept stream listener encountered a failure while serving" connIndex=1 event=0 ip=198.41.192.47
+2026-04-06T20:39:14Z INF Retrying connection in up to 1s connIndex=1 event=0 ip=198.41.192.47
+2026-04-06T20:39:14Z WRN Connection terminated error="accept stream listener encountered a failure while serving" connIndex=1
+2026-04-06T20:39:30Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=1 event=0 ip=198.41.192.47
+2026-04-06T20:39:30Z INF Registered tunnel connection connIndex=1 connection=a5142ed2-b38b-4b8d-92e0-6784d4584532 event=0 ip=198.41.192.47 location=ham01 protocol=quic
+2026-04-06T21:22:56Z ERR failed to run the datagram handler error="Application error 0x0 (remote)" connIndex=2 event=0 ip=198.41.192.37
+2026-04-06T21:22:56Z ERR failed to accept incoming stream requests error="failed to accept QUIC stream: Application error 0x0 (remote)" connIndex=2 event=0 ip=198.41.192.37
+2026-04-06T21:22:56Z WRN failed to serve tunnel connection error="datagram manager encountered a failure while serving" connIndex=2 event=0 ip=198.41.192.37
+2026-04-06T21:22:56Z WRN Serve tunnel error error="datagram manager encountered a failure while serving" connIndex=2 event=0 ip=198.41.192.37
+2026-04-06T21:22:56Z INF Retrying connection in up to 1s connIndex=2 event=0 ip=198.41.192.37
+2026-04-06T21:22:58Z WRN Connection terminated error="datagram manager encountered a failure while serving" connIndex=2
+2026-04-06T21:23:11Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=2 event=0 ip=198.41.192.37
+2026-04-06T21:23:12Z INF Registered tunnel connection connIndex=2 connection=f99505b9-d40a-41f9-b8ab-c135a6606095 event=0 ip=198.41.192.37 location=ham01 protocol=quic
+2026-04-07T07:08:20Z WRN Your version 2025.8.1 is outdated. We recommend upgrading it to 2026.3.0
